@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lesson 4 會考互動練習</title>
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --ink: #18242f;
+      --muted: #60707f;
+      --line: #d9e2df;
+      --teal: #00a991;
+      --teal-dark: #007e74;
+      --blue: #1f5ea8;
+      --green: #2f7d46;
+      --amber: #b46b00;
+      --red: #b43a31;
+      --panel: #ffffff;
+      --soft-teal: #e2f5f1;
+      --soft-blue: #e8f0fb;
+      --soft-green: #e9f4ec;
+      --soft-amber: #fff1d6;
+      --soft-red: #fde9e7;
+      --shadow: 0 14px 34px rgba(27, 45, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, select {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    aside {
+      background: #f0f4f2;
+      border-right: 1px solid var(--line);
+      padding: 28px 22px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    main {
+      padding: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .lesson-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--teal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 28px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--teal-dark);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .side-section {
+      margin: 24px 0;
+    }
+
+    .side-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .mode-list, .quick-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mode-btn, .tool-btn, .choice-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .mode-btn:hover, .tool-btn:hover, .choice-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+    }
+
+    .mode-btn.active {
+      background: var(--soft-teal);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    .tool-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--teal-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .lesson-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .lesson-strip img {
+      width: 100%;
+      aspect-ratio: 1.6;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef8f5 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: var(--teal-dark);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .score-panel {
+      min-width: 260px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #e7ecea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width .2s ease;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-panel, .review-panel, .teacher-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-panel {
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--soft-blue);
+      color: var(--blue);
+    }
+
+    .tag.level-c { background: var(--soft-green); color: var(--green); }
+    .tag.level-b { background: var(--soft-amber); color: var(--amber); }
+    .tag.level-a { background: var(--soft-red); color: var(--red); }
+
+    .passage {
+      background: #fbfcfb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+      line-height: 1.75;
+      font-size: 18px;
+    }
+
+    .passage strong {
+      color: var(--teal-dark);
+    }
+
+    .question-text {
+      font-size: 24px;
+      line-height: 1.45;
+      margin: 0 0 18px;
+      font-weight: 900;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      font-size: 18px;
+    }
+
+    .choice-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .choice-btn.correct {
+      border-color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .choice-btn.correct .choice-letter {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .choice-btn.wrong .choice-letter {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .feedback p {
+      margin: 7px 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .primary, .secondary {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #edf3f1;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .review-panel {
+      overflow: hidden;
+    }
+
+    .review-panel h3, .teacher-panel h3 {
+      margin: 0;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--teal-dark);
+    }
+
+    .focus-img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1.55;
+      object-fit: cover;
+      background: #f0f4f2;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .review-body, .teacher-body {
+      padding: 18px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-item {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .mini-item::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-top: 8px;
+    }
+
+    .teacher-panel {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .teacher-panel.show {
+      display: block;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .table th, .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--teal-dark);
+      background: #f5faf8;
+    }
+
+    .summary {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary.show {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .summary-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fbfcfb;
+    }
+
+    .summary-box strong {
+      display: block;
+      font-size: 32px;
+      color: var(--teal-dark);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+      }
+      .workspace, .topbar {
+        grid-template-columns: 1fr;
+      }
+      .score-panel {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      main, aside { padding: 18px; }
+      .lesson-strip { grid-template-columns: repeat(2, 1fr); }
+      .summary-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 26px; }
+      .question-text { font-size: 20px; }
+      .choice-btn { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="lesson-badge">4</div>
+        <div>
+          <h1>How Much Paper Do We Need?</h1>
+          <p class="subtitle">會考導向互動練習</p>
+        </div>
+      </div>
+
+      <section class="side-section">
+        <div class="side-title">練習模式</div>
+        <div class="mode-list" id="modeList"></div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-title">即時表現</div>
+        <div class="stats">
+          <div class="stat"><strong id="doneCount">0</strong><span>已作答</span></div>
+          <div class="stat"><strong id="scoreCount">0</strong><span>答對題</span></div>
+          <div class="stat"><strong id="accuracy">0%</strong><span>正確率</span></div>
+          <div class="stat"><strong id="streak">0</strong><span>連續答對</span></div>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-title">工具</div>
+        <div class="quick-list">
+          <button class="tool-btn" id="hintBtn">顯示提示 <span>?</span></button>
+          <button class="tool-btn" id="teacherBtn">教師題目表 <span>表</span></button>
+          <button class="tool-btn" id="resetBtn">重新開始 <span>↻</span></button>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-title">教材視覺素材</div>
+        <div class="lesson-strip">
+          <img src="assets/E1.png" alt="Lesson 4 封面與動物糞便用途" />
+          <img src="assets/E5.png" alt="Bio-Bus 閱讀頁面" />
+          <img src="assets/E7.png" alt="How many 與 How much 文法頁" />
+          <img src="assets/E11.png" alt="Reading Corner 環境主題" />
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <section class="hero">
+          <h2>從課本活動走向會考題型</h2>
+          <p>本頁把 Lesson 4 的單字、文法與閱讀主題轉成會考式練習。題目會依模式出現，作答後立即給解析與陷阱提醒，適合課堂投影、學生自學或補救教學。</p>
+          <div class="pill-row">
+            <span class="pill">How much / How many</span>
+            <span class="pill">可數與不可數</span>
+            <span class="pill">Bio-Bus</span>
+            <span class="pill">Green energy</span>
+            <span class="pill">閱讀推論</span>
+          </div>
+        </section>
+
+        <section class="score-panel">
+          <strong id="modeTitle">全部練習</strong>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="subtitle" id="progressText">第 1 題 / 共 20 題</div>
+          <div class="actions">
+            <button class="secondary" id="prevBtn">上一題</button>
+            <button class="primary" id="nextBtn">下一題</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace" id="practiceArea">
+        <section class="question-panel">
+          <div class="question-meta" id="questionMeta"></div>
+          <div class="passage hidden" id="passage"></div>
+          <p class="question-text" id="questionText"></p>
+          <div class="choices" id="choices"></div>
+          <div class="feedback" id="feedback"></div>
+        </section>
+
+        <div>
+          <section class="review-panel">
+            <h3>本題焦點</h3>
+            <img class="focus-img" id="focusImg" src="assets/E5.png" alt="教材相關頁面" />
+            <div class="review-body">
+              <strong id="focusTitle">閱讀策略</strong>
+              <div class="mini-list" id="focusList"></div>
+            </div>
+          </section>
+
+          <section class="teacher-panel" id="teacherPanel">
+            <h3>教師題目表</h3>
+            <div class="teacher-body">
+              <table class="table" id="teacherTable"></table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="summary" id="summary">
+        <h2>練習完成</h2>
+        <p class="subtitle">以下是本次作答結果與下一步建議。</p>
+        <div class="summary-grid">
+          <div class="summary-box"><strong id="sumDone">0</strong><span>完成題數</span></div>
+          <div class="summary-box"><strong id="sumScore">0</strong><span>答對題數</span></div>
+          <div class="summary-box"><strong id="sumAcc">0%</strong><span>正確率</span></div>
+        </div>
+        <div id="summaryAdvice" class="mini-list"></div>
+        <div class="actions">
+          <button class="primary" id="summaryRestart">再練一次</button>
+          <button class="secondary" id="summaryReview">回到題目</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const modes = [
+      { id: "all", label: "全部練習", desc: "單字、文法、閱讀、推論混合" },
+      { id: "cb", label: "C→B 基礎到穩分", desc: "可數不可數、句型、直接理解" },
+      { id: "ba", label: "B→A 進階挑戰", desc: "推論、主旨、干擾選項" },
+      { id: "reading", label: "閱讀題組", desc: "Bio-Bus、綠能與環境主題" },
+      { id: "grammar", label: "文法單題", desc: "How much / How many / Which" }
+    ];
+
+    const questions = [
+      {
+        id: 1, level: "C→B", type: "文法", skill: "不可數名詞", mode: ["all", "cb", "grammar"],
+        image: "assets/E7.png",
+        focus: ["milk 是不可數名詞。", "詢問不可數名詞的量用 How much。", "bottles of milk 是量詞片語。"],
+        passage: "Sara and Ken are shopping for a school activity.",
+        question: "Sara: How ______ milk do we need? Ken: We need three bottles of milk.",
+        choices: ["many", "much", "any", "some"], answer: 1,
+        explanation: "milk 是不可數名詞，問數量時要用 How much。How many 後面接可數複數名詞。",
+        trap: "(A) many 常用在可數複數，如 bottles、eggs、books。"
+      },
+      {
+        id: 2, level: "C→B", type: "文法", skill: "可數名詞", mode: ["all", "cb", "grammar"],
+        image: "assets/E7.png",
+        focus: ["pieces 是可數複數名詞。", "How many 後面接可數複數。", "paper 本身不可數，但 pieces of paper 可數。"],
+        passage: "May wants to know the number of pieces of paper.",
+        question: "How ______ pieces of paper can half a bucket of poop make?",
+        choices: ["much", "many", "some", "any"], answer: 1,
+        explanation: "pieces 是可數複數，所以要用 How many。",
+        trap: "題目中有 paper，但真正被問的是 pieces，因此不能選 much。"
+      },
+      {
+        id: 3, level: "C→B", type: "字彙", skill: "動詞語意", mode: ["all", "cb"],
+        image: "assets/E2.png",
+        focus: ["collect 是收集。", "boil 是煮沸。", "screen 是篩子或螢幕。"],
+        passage: "At the park, Lisa asks everybody to get a bucket and ______ some poop.",
+        question: "Which word best completes the sentence?",
+        choices: ["collect", "believe", "mean", "generate"], answer: 0,
+        explanation: "句意是拿桶子收集糞便，因此 collect 最符合。",
+        trap: "generate 是產生，常搭配 electricity；不是拿桶子的動作。"
+      },
+      {
+        id: 4, level: "C→B", type: "文法", skill: "Which one", mode: ["all", "cb", "grammar"],
+        image: "assets/E8.png",
+        focus: ["Which one 用於兩個或多個選項中選一個。", "問喜好時可用 Which one do you like?", "回答要回到選項本身。"],
+        passage: "Kevin can choose a cat or a dog.",
+        question: "Which sentence is correct?",
+        choices: [
+          "Which does Kevin like, cats or dogs?",
+          "How much does Kevin like, cats or dogs?",
+          "How many does Kevin like, cats or dogs?",
+          "Which Kevin likes, cats or dogs?"
+        ],
+        answer: 0,
+        explanation: "在兩個選項中詢問喜好，用 Which does Kevin like, cats or dogs? 最自然。",
+        trap: "How much / How many 是問數量，不是問選擇。"
+      },
+      {
+        id: 5, level: "C→B", type: "文法", skill: "any 用法", mode: ["all", "cb", "grammar"],
+        image: "assets/E7.png",
+        focus: ["否定句常用 any。", "doesn't 後面接原形動詞 have。", "money 不可數，不能加複數 s。"],
+        passage: "Susan has no money with her.",
+        question: "Which sentence is correct?",
+        choices: [
+          "She doesn't has any money.",
+          "She doesn't have any money.",
+          "She don't have some money.",
+          "She doesn't have many money."
+        ],
+        answer: 1,
+        explanation: "doesn't 後面要接原形 have；否定句中 money 前可用 any。",
+        trap: "many money 錯，money 是不可數名詞。"
+      },
+      {
+        id: 6, level: "C→B", type: "字彙", skill: "片語", mode: ["all", "cb"],
+        image: "assets/EV_2.png",
+        focus: ["a special kind of 表示一種特別的。", "kind 是種類。", "常見於閱讀解釋新事物。"],
+        passage: "A special kind of bus runs in England.",
+        question: "What does kind mean in the sentence?",
+        choices: ["price", "place", "type", "problem"], answer: 2,
+        explanation: "kind 在這裡是「種類」，也就是 type。",
+        trap: "不要看到 kind 就只想到「親切的」，它也可以當名詞表示種類。"
+      },
+      {
+        id: 7, level: "C→B", type: "閱讀", skill: "細節理解", mode: ["all", "cb", "reading"],
+        image: "assets/E5.png",
+        focus: ["先找主詞 Bio-Bus。", "注意 gets power from 的來源。", "細節題要回到原文。"],
+        passage: "The Bio-Bus gets power from garbage and human waste. It can run about three hundred kilometers with a tank of gas from human waste.",
+        question: "What gives power to the Bio-Bus?",
+        choices: ["Paper and screens.", "Garbage and human waste.", "Water and wind.", "Coffee and bread."],
+        answer: 1,
+        explanation: "文章直接說 Bio-Bus gets power from garbage and human waste。",
+        trap: "water and wind 是綠能主題，但不是這段 Bio-Bus 的答案。"
+      },
+      {
+        id: 8, level: "C→B", type: "閱讀", skill: "細節理解", mode: ["all", "cb", "reading"],
+        image: "assets/E5.png",
+        focus: ["kilometers 是距離單位。", "three hundred kilometers 是關鍵數字。", "題目問 how far / distance 時找數字。"],
+        passage: "The bus can go from Taipei to Tainan with a tank of gas from human waste.",
+        question: "According to the lesson, about how far can the Bio-Bus run with a tank of gas?",
+        choices: ["30 kilometers.", "100 kilometers.", "300 kilometers.", "3,000 kilometers."],
+        answer: 2,
+        explanation: "課文提到 about three hundred kilometers。",
+        trap: "會考常用數字相近選項干擾，作答時要看清楚 30、300、3,000。"
+      },
+      {
+        id: 9, level: "B→A", type: "閱讀", skill: "主旨判斷", mode: ["all", "ba", "reading"],
+        image: "assets/E5.png",
+        focus: ["主旨題看整段共同訊息。", "poop paper 與 Bio-Bus 都指向 waste can be useful。", "不要只選單一細節。"],
+        passage: "People don't like poop, but some poop is useful. We can make paper with elephant poop. A special bus can also get power from garbage and human waste.",
+        question: "What is the best title for this passage?",
+        choices: [
+          "How to Feed Elephants",
+          "Useful Waste in Our Life",
+          "A Trip from Taipei to Tainan",
+          "How to Buy Paper"
+        ],
+        answer: 1,
+        explanation: "整段重點是原本被討厭的 waste 也可以有用途，所以 Useful Waste in Our Life 最能涵蓋全文。",
+        trap: "選項 A、C、D 都只抓到局部或無關資訊。"
+      },
+      {
+        id: 10, level: "B→A", type: "閱讀", skill: "推論", mode: ["all", "ba", "reading"],
+        image: "assets/E6.png",
+        focus: ["推論題要有原文支持。", "good for the Earth 連到環境保護。", "不要過度推論成所有交通工具都一樣。"],
+        passage: "Bio-Buses are good for the Earth. They use gas from human waste and garbage.",
+        question: "Why are Bio-Buses good for the Earth?",
+        choices: [
+          "They can help use waste in a useful way.",
+          "They are faster than all other buses.",
+          "They do not need any gas at all.",
+          "They can make paper on the bus."
+        ],
+        answer: 0,
+        explanation: "Bio-Bus 使用人類廢棄物與垃圾產生的燃料，代表 waste 被轉成有用資源。",
+        trap: "C 過度絕對。課文說它用 gas，只是 gas 來自 human waste。"
+      },
+      {
+        id: 11, level: "B→A", type: "閱讀", skill: "字義推論", mode: ["all", "ba", "reading"],
+        image: "assets/E5.png",
+        focus: ["mean 可當動詞表示「意思是」。", "Number Two 是委婉說法。", "用上下文判斷代稱。"],
+        passage: "People call it the Bio-Bus, or the Number Two Bus. Number Two can mean poop in English.",
+        question: "In the passage, what does Number Two mean?",
+        choices: ["A bus stop.", "A kind of paper.", "Poop.", "A ticket number."],
+        answer: 2,
+        explanation: "課文直接說 Number Two can mean poop in English。",
+        trap: "不要被 Number 誤導成票號或公車號碼；要看後面的解釋。"
+      },
+      {
+        id: 12, level: "B→A", type: "閱讀", skill: "是非判斷", mode: ["all", "ba", "reading"],
+        image: "assets/E6.png",
+        focus: ["NOT 題要逐一比對。", "注意 but 後面的轉折。", "stinky 是臭的。"],
+        passage: "Bio-Buses are good for the Earth. Believe it or not, these buses are not stinky at all.",
+        question: "Which is NOT right?",
+        choices: [
+          "Bio-Buses are good for the Earth.",
+          "Bio-Buses are very stinky.",
+          "Bio-Buses use waste in a useful way.",
+          "People may be surprised by Bio-Buses."
+        ],
+        answer: 1,
+        explanation: "文章說 these buses are not stinky at all，所以 B 與文章相反。",
+        trap: "看到 stinky 要注意前面是否有 not。"
+      },
+      {
+        id: 13, level: "C→B", type: "字彙", skill: "食物量詞", mode: ["all", "cb"],
+        image: "assets/E4.png",
+        focus: ["a slice of bread", "a cup of coffee", "a bowl of rice", "a dozen eggs"],
+        passage: "At the table, there is bread on a plate.",
+        question: "Which phrase is correct?",
+        choices: ["a slice of bread", "a bowl of bread", "a dozen bread", "a bucket of bread"],
+        answer: 0,
+        explanation: "bread 可用 a slice of bread 表示一片麵包。",
+        trap: "dozen 常用於 eggs；bucket 在本課常見於 chicken 或 poop。"
+      },
+      {
+        id: 14, level: "C→B", type: "文法", skill: "主詞動詞一致", mode: ["all", "cb", "grammar"],
+        image: "assets/E8.png",
+        focus: ["Jack 是第三人稱單數。", "問句用 does 後，動詞回原形 love。", "回答 He loves ... 要加 s。"],
+        passage: "Jack loves stinky tofu.",
+        question: "Which question is correct?",
+        choices: [
+          "Which does Jack love, beef noodles or stinky tofu?",
+          "Which do Jack loves, beef noodles or stinky tofu?",
+          "Which does Jack loves, beef noodles or stinky tofu?",
+          "Which Jack love, beef noodles or stinky tofu?"
+        ],
+        answer: 0,
+        explanation: "第三人稱單數問句用 does，後面的主要動詞用原形 love。",
+        trap: "does 已經表達第三人稱單數，後面不能再用 loves。"
+      },
+      {
+        id: 15, level: "B→A", type: "閱讀", skill: "資訊整合", mode: ["all", "ba", "reading"],
+        image: "assets/E6.png",
+        focus: ["地點與能源種類要配對。", "資訊整合題要避免張冠李戴。", "看清楚 city/county。"],
+        passage: "The lesson shows green energy in Taiwan: Hsinchu has wind energy, Hualien has water energy, and Kaohsiung has solar energy.",
+        question: "Which sentence is right?",
+        choices: [
+          "Hsinchu has water energy.",
+          "Hualien has solar energy.",
+          "Kaohsiung has solar energy.",
+          "Kaohsiung has wind energy."
+        ],
+        answer: 2,
+        explanation: "圖表資訊是 Kaohsiung solar energy。",
+        trap: "這類題目的陷阱常是把地點和能源種類交換。"
+      },
+      {
+        id: 16, level: "B→A", type: "閱讀", skill: "延伸推論", mode: ["all", "ba", "reading"],
+        image: "assets/E11.png",
+        focus: ["環境主題常考 main message。", "不要只看單字，要看行動建議。", "eco-friendly 是環保的。"],
+        passage: "Let’s take care of our home. Don’t hurt the Earth. We can plant trees or clean up trash. Let’s live in an eco-friendly way.",
+        question: "What is the main message?",
+        choices: [
+          "Let’s be eco-friendly.",
+          "Let’s study weather.",
+          "Let’s save more money.",
+          "Let’s make pumpkin pie."
+        ],
+        answer: 0,
+        explanation: "文章重點是保護地球、種樹、清理垃圾、用環保方式生活。",
+        trap: "weather 只對應 World Meteorological Day，不是這段的主旨。"
+      },
+      {
+        id: 17, level: "C→B", type: "字彙", skill: "反義與語境", mode: ["all", "cb"],
+        image: "assets/EV_2.png",
+        focus: ["stinky 表示臭的。", "not stinky at all 表示一點也不臭。", "at all 常加強否定。"],
+        passage: "Believe it or not, these buses are not stinky at all.",
+        question: "What does stinky mean?",
+        choices: ["fast", "dirty", "smelly", "useful"], answer: 2,
+        explanation: "stinky 是臭的、難聞的，接近 smelly。",
+        trap: "dirty 是髒的，不一定等於有臭味。"
+      },
+      {
+        id: 18, level: "B→A", type: "閱讀", skill: "干擾辨識", mode: ["all", "ba", "reading"],
+        image: "assets/E5.png",
+        focus: ["with a tank of gas 是條件。", "about 表示大約。", "不能把單一例子推成全部情況。"],
+        passage: "The bus can go from Taipei to Tainan with a tank of gas from human waste.",
+        question: "What can we learn from the sentence?",
+        choices: [
+          "The bus can run a long way with gas from human waste.",
+          "The bus can only run in Taiwan.",
+          "The bus uses no gas.",
+          "The bus needs elephant poop to move."
+        ],
+        answer: 0,
+        explanation: "句子用 Taipei to Tainan 當距離例子，說明這種燃料能讓公車跑相當遠。",
+        trap: "B 把例子誤當限制；C 與原文 gas 相反；D 混淆 elephant poop paper。"
+      },
+      {
+        id: 19, level: "C→B", type: "文法", skill: "need 用法", mode: ["all", "cb", "grammar"],
+        image: "assets/E7.png",
+        focus: ["we/they 後用 need。", "he/she 後用 needs。", "疑問句 do/does 後動詞用原形。"],
+        passage: "Lisa and Joe are talking about poop paper.",
+        question: "Which sentence is correct?",
+        choices: [
+          "How much poop does we need?",
+          "How much poop do we need?",
+          "How many poop do we need?",
+          "How much poop do we needs?"
+        ],
+        answer: 1,
+        explanation: "we 的問句用 do，後面接原形 need；poop 在這裡作不可數，用 how much。",
+        trap: "How many 後面要接可數複數，poop 在此不適合。"
+      },
+      {
+        id: 20, level: "B→A", type: "閱讀", skill: "跨主題整合", mode: ["all", "ba", "reading"],
+        image: "assets/E1.png",
+        focus: ["poop paper 與 Bio-Bus 都是 waste reuse。", "會考常把兩個文本共同概念放在選項。", "共同概念比細節更重要。"],
+        passage: "In Lesson 4, people make paper with elephant poop. The Bio-Bus uses gas from human waste. Both examples show a new way to use waste.",
+        question: "Which idea do both examples share?",
+        choices: [
+          "Animals are always dangerous.",
+          "Waste can become useful.",
+          "Paper is better than buses.",
+          "People should stop using energy."
+        ],
+        answer: 1,
+        explanation: "兩個例子都說明 waste 可以被再利用，變成 paper 或 energy。",
+        trap: "C 比較 paper 和 buses，但文章沒有說哪一個比較好。"
+      }
+    ];
+
+    let state = {
+      mode: "all",
+      index: 0,
+      answers: {},
+      streak: 0,
+      teacherOpen: false
+    };
+
+    const els = {
+      modeList: document.getElementById("modeList"),
+      modeTitle: document.getElementById("modeTitle"),
+      progressBar: document.getElementById("progressBar"),
+      progressText: document.getElementById("progressText"),
+      questionMeta: document.getElementById("questionMeta"),
+      passage: document.getElementById("passage"),
+      questionText: document.getElementById("questionText"),
+      choices: document.getElementById("choices"),
+      feedback: document.getElementById("feedback"),
+      focusImg: document.getElementById("focusImg"),
+      focusTitle: document.getElementById("focusTitle"),
+      focusList: document.getElementById("focusList"),
+      doneCount: document.getElementById("doneCount"),
+      scoreCount: document.getElementById("scoreCount"),
+      accuracy: document.getElementById("accuracy"),
+      streak: document.getElementById("streak"),
+      teacherPanel: document.getElementById("teacherPanel"),
+      teacherTable: document.getElementById("teacherTable"),
+      summary: document.getElementById("summary"),
+      practiceArea: document.getElementById("practiceArea")
+    };
+
+    function activeQuestions() {
+      return questions.filter(q => q.mode.includes(state.mode));
+    }
+
+    function levelClass(level) {
+      if (level.includes("C")) return "level-c";
+      if (level.includes("B")) return "level-b";
+      return "level-a";
+    }
+
+    function renderModes() {
+      els.modeList.innerHTML = "";
+      modes.forEach(mode => {
+        const btn = document.createElement("button");
+        btn.className = "mode-btn" + (state.mode === mode.id ? " active" : "");
+        btn.innerHTML = `<strong>${mode.label}</strong><br><span class="subtitle">${mode.desc}</span>`;
+        btn.addEventListener("click", () => {
+          state.mode = mode.id;
+          state.index = 0;
+          state.answers = {};
+          state.streak = 0;
+          els.summary.classList.remove("show");
+          els.practiceArea.classList.remove("hidden");
+          render();
+        });
+        els.modeList.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = activeQuestions();
+      const q = list[state.index];
+      const answered = state.answers[q.id];
+      const mode = modes.find(m => m.id === state.mode);
+      els.modeTitle.textContent = mode.label;
+      els.progressText.textContent = `第 ${state.index + 1} 題 / 共 ${list.length} 題`;
+      els.progressBar.style.width = `${((state.index + 1) / list.length) * 100}%`;
+
+      els.questionMeta.innerHTML = `
+        <span class="tag ${levelClass(q.level)}">${q.level}</span>
+        <span class="tag">${q.type}</span>
+        <span class="tag">${q.skill}</span>
+      `;
+      els.passage.classList.toggle("hidden", !q.passage);
+      els.passage.innerHTML = q.passage || "";
+      els.questionText.textContent = q.question;
+      els.focusImg.src = q.image;
+      els.focusTitle.textContent = `${q.type}｜${q.skill}`;
+      els.focusList.innerHTML = q.focus.map(item => `<div class="mini-item">${item}</div>`).join("");
+
+      els.choices.innerHTML = "";
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        if (answered) {
+          if (i === q.answer) btn.classList.add("correct");
+          if (i === answered.choice && !answered.correct) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="choice-letter">${String.fromCharCode(65 + i)}</span><span>${choice}</span>`;
+        btn.disabled = Boolean(answered);
+        btn.addEventListener("click", () => answerQuestion(q, i));
+        els.choices.appendChild(btn);
+      });
+
+      renderFeedback(q, answered);
+      renderStats();
+      renderTeacherTable();
+    }
+
+    function answerQuestion(q, choice) {
+      const correct = choice === q.answer;
+      state.answers[q.id] = { choice, correct };
+      state.streak = correct ? state.streak + 1 : 0;
+      renderQuestion();
+    }
+
+    function renderFeedback(q, answered) {
+      els.feedback.classList.toggle("show", Boolean(answered));
+      if (!answered) {
+        els.feedback.innerHTML = "";
+        return;
+      }
+      const label = answered.correct ? "答對了" : "再看一次";
+      const color = answered.correct ? "var(--green)" : "var(--red)";
+      els.feedback.innerHTML = `
+        <h3 style="color:${color}">${label}</h3>
+        <p><strong>正解：</strong>${String.fromCharCode(65 + q.answer)}. ${q.choices[q.answer]}</p>
+        <p><strong>解析：</strong>${q.explanation}</p>
+        <p><strong>干擾選項提醒：</strong>${q.trap}</p>
+      `;
+    }
+
+    function renderStats() {
+      const current = activeQuestions();
+      const answeredEntries = current.map(q => state.answers[q.id]).filter(Boolean);
+      const done = answeredEntries.length;
+      const score = answeredEntries.filter(a => a.correct).length;
+      const acc = done ? Math.round((score / done) * 100) : 0;
+      els.doneCount.textContent = done;
+      els.scoreCount.textContent = score;
+      els.accuracy.textContent = `${acc}%`;
+      els.streak.textContent = state.streak;
+    }
+
+    function renderTeacherTable() {
+      const current = activeQuestions();
+      els.teacherTable.innerHTML = `
+        <thead><tr><th>題號</th><th>層級</th><th>題型</th><th>能力點</th><th>正解</th></tr></thead>
+        <tbody>
+          ${current.map((q, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${q.level}</td>
+              <td>${q.type}</td>
+              <td>${q.skill}</td>
+              <td>${String.fromCharCode(65 + q.answer)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+    }
+
+    function renderSummary() {
+      const current = activeQuestions();
+      const answeredEntries = current.map(q => state.answers[q.id]).filter(Boolean);
+      const done = answeredEntries.length;
+      const score = answeredEntries.filter(a => a.correct).length;
+      const acc = done ? Math.round((score / done) * 100) : 0;
+      document.getElementById("sumDone").textContent = done;
+      document.getElementById("sumScore").textContent = score;
+      document.getElementById("sumAcc").textContent = `${acc}%`;
+      const advice = [];
+      if (acc < 60) {
+        advice.push("先回到 C→B 模式，補強 How much / How many、可數不可數與 need / have 基本句型。");
+        advice.push("每題訂正時先圈出主詞、動詞與被問的名詞，不要直接猜答案。");
+      } else if (acc < 85) {
+        advice.push("已具備基本理解，下一步要練閱讀定位與干擾選項排除。");
+        advice.push("建議加練 B→A 題，特別是 NOT 題、主旨題與字義推論題。");
+      } else {
+        advice.push("表現穩定，可以進入限時整回練習。");
+        advice.push("下一步請要求學生說出每題證據句，避免只靠直覺作答。");
+      }
+      document.getElementById("summaryAdvice").innerHTML = advice.map(a => `<div class="mini-item">${a}</div>`).join("");
+      els.practiceArea.classList.add("hidden");
+      els.summary.classList.add("show");
+    }
+
+    function nextQuestion() {
+      const list = activeQuestions();
+      if (state.index < list.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        renderSummary();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderQuestion();
+      }
+    }
+
+    function showHint() {
+      const q = activeQuestions()[state.index];
+      alert(`提示：${q.focus[0]}`);
+    }
+
+    function reset() {
+      state.index = 0;
+      state.answers = {};
+      state.streak = 0;
+      els.summary.classList.remove("show");
+      els.practiceArea.classList.remove("hidden");
+      render();
+    }
+
+    function render() {
+      renderModes();
+      renderQuestion();
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+    document.getElementById("prevBtn").addEventListener("click", prevQuestion);
+    document.getElementById("hintBtn").addEventListener("click", showHint);
+    document.getElementById("resetBtn").addEventListener("click", reset);
+    document.getElementById("teacherBtn").addEventListener("click", () => {
+      state.teacherOpen = !state.teacherOpen;
+      els.teacherPanel.classList.toggle("show", state.teacherOpen);
+    });
+    document.getElementById("summaryRestart").addEventListener("click", reset);
+    document.getElementById("summaryReview").addEventListener("click", () => {
+      els.summary.classList.remove("show");
+      els.practiceArea.classList.remove("hidden");
+    });
+
+    render();
+  </script>
+</body>
+</html>
